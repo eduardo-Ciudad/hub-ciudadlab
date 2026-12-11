@@ -65,4 +65,18 @@ class RefreshTokenTest {
         assertThat(token.getExpiraEm()).isEqualTo(expiraEm);
         assertThat(token.isRevogado()).isTrue();
     }
+
+    @Test
+    void emitidoDeveSerConsideradoNovoParaPersistencia() {
+        RefreshToken token = RefreshToken.emitir(USUARIO_ID, TOKEN_HASH, AGORA, VALIDADE);
+
+        assertThat(token.isNew()).isTrue();
+    }
+
+    @Test
+    void reconstituidoNaoDeveSerConsideradoNovoParaPersistencia() {
+        RefreshToken token = RefreshToken.reconstituir(UUID.randomUUID(), USUARIO_ID, TOKEN_HASH, AGORA, false);
+
+        assertThat(token.isNew()).isFalse();
+    }
 }
