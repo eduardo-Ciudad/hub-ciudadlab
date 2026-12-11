@@ -3,7 +3,9 @@ package br.com.ciudadlab.hub.modules.auth.application.service;
 import br.com.ciudadlab.hub.modules.auth.application.port.in.LogoutUseCase;
 import br.com.ciudadlab.hub.modules.auth.application.port.out.RefreshTokenRepositoryPort;
 import br.com.ciudadlab.hub.modules.auth.application.port.out.TokenProviderPort;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 public class LogoutService implements LogoutUseCase {
 
     private final TokenProviderPort tokenProvider;
