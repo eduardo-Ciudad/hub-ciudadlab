@@ -6,9 +6,11 @@ import br.com.ciudadlab.hub.modules.auth.application.port.in.TokensEmitidos;
 import br.com.ciudadlab.hub.modules.auth.application.port.out.RefreshTokenRepositoryPort;
 import br.com.ciudadlab.hub.modules.auth.application.port.out.TokenProviderPort;
 import br.com.ciudadlab.hub.modules.auth.domain.model.RefreshToken;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 
+@Transactional
 public class RenovarTokenService implements RenovarTokenUseCase {
 
     private final TokenProviderPort tokenProvider;
