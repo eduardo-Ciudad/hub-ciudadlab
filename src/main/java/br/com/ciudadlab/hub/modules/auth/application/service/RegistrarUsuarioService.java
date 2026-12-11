@@ -10,9 +10,11 @@ import br.com.ciudadlab.hub.modules.auth.application.port.out.SenhaEncoderPort;
 import br.com.ciudadlab.hub.modules.auth.application.port.out.UsuarioRepositoryPort;
 import br.com.ciudadlab.hub.modules.auth.domain.model.Email;
 import br.com.ciudadlab.hub.modules.auth.domain.model.Usuario;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 
+@Transactional
 public class RegistrarUsuarioService implements RegistrarUsuarioUseCase {
 
     static final int TAMANHO_MINIMO_SENHA = 8;
