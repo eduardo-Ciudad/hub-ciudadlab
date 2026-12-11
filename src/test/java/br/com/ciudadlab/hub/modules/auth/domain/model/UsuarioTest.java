@@ -85,4 +85,18 @@ class UsuarioTest {
         assertThat(usuario.getSenhaHash()).isEqualTo(SENHA_HASH);
         assertThat(usuario.getCriadoEm()).isEqualTo(AGORA);
     }
+
+    @Test
+    void novoDeveSerConsideradoNovoParaPersistencia() {
+        Usuario usuario = Usuario.novo("Eduardo", EMAIL, SENHA_HASH, AGORA);
+
+        assertThat(usuario.isNew()).isTrue();
+    }
+
+    @Test
+    void reconstituidoNaoDeveSerConsideradoNovoParaPersistencia() {
+        Usuario usuario = Usuario.reconstituir(UUID.randomUUID(), "Eduardo", EMAIL, SENHA_HASH, AGORA);
+
+        assertThat(usuario.isNew()).isFalse();
+    }
 }
