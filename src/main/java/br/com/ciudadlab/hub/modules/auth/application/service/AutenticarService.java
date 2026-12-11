@@ -9,7 +9,9 @@ import br.com.ciudadlab.hub.modules.auth.application.port.out.UsuarioRepositoryP
 import br.com.ciudadlab.hub.modules.auth.domain.exception.EmailInvalidoException;
 import br.com.ciudadlab.hub.modules.auth.domain.model.Email;
 import br.com.ciudadlab.hub.modules.auth.domain.model.Usuario;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 public class AutenticarService implements AutenticarUseCase {
 
     private final UsuarioRepositoryPort usuarioRepository;
