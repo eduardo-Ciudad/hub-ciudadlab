@@ -40,11 +40,6 @@ public class AuthBeanConfig {
     static final int TAMANHO_MINIMO_CHAVE_BYTES = 32;
 
     @Bean
-    Clock clock() {
-        return Clock.systemUTC();
-    }
-
-    @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
