@@ -20,7 +20,7 @@ import java.util.UUID;
 
 public class JwtTokenProviderAdapter implements TokenProviderPort {
 
-    static final String ISSUER = "hub-api";
+    public static final String ISSUER = "hub-api";
     private static final int TAMANHO_REFRESH_TOKEN_BYTES = 32;
 
     private final JwtEncoder jwtEncoder;
