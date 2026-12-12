@@ -6,6 +6,7 @@ import br.com.ciudadlab.hub.modules.auth.domain.model.Usuario;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Component
 public class UsuarioPersistenceAdapter implements UsuarioRepositoryPort {
@@ -24,6 +25,11 @@ public class UsuarioPersistenceAdapter implements UsuarioRepositoryPort {
     @Override
     public Optional<Usuario> buscarPorEmail(Email email) {
         return repository.findByEmail(email);
+    }
+
+    @Override
+    public Optional<Usuario> buscarPorId(UUID id) {
+        return repository.findById(id);
     }
 
     @Override

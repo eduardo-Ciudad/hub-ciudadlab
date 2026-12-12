@@ -3,6 +3,7 @@ package br.com.ciudadlab.hub.modules.auth.config;
 import br.com.ciudadlab.hub.modules.auth.adapter.out.security.BCryptSenhaEncoderAdapter;
 import br.com.ciudadlab.hub.modules.auth.adapter.out.security.JwtTokenProviderAdapter;
 import br.com.ciudadlab.hub.modules.auth.application.port.in.AutenticarUseCase;
+import br.com.ciudadlab.hub.modules.auth.application.port.in.BuscarPerfilUseCase;
 import br.com.ciudadlab.hub.modules.auth.application.port.in.LogoutUseCase;
 import br.com.ciudadlab.hub.modules.auth.application.port.in.RegistrarUsuarioUseCase;
 import br.com.ciudadlab.hub.modules.auth.application.port.in.RenovarTokenUseCase;
@@ -11,6 +12,7 @@ import br.com.ciudadlab.hub.modules.auth.application.port.out.SenhaEncoderPort;
 import br.com.ciudadlab.hub.modules.auth.application.port.out.TokenProviderPort;
 import br.com.ciudadlab.hub.modules.auth.application.port.out.UsuarioRepositoryPort;
 import br.com.ciudadlab.hub.modules.auth.application.service.AutenticarService;
+import br.com.ciudadlab.hub.modules.auth.application.service.BuscarPerfilService;
 import br.com.ciudadlab.hub.modules.auth.application.service.EmissorDeTokens;
 import br.com.ciudadlab.hub.modules.auth.application.service.LogoutService;
 import br.com.ciudadlab.hub.modules.auth.application.service.RegistrarUsuarioService;
@@ -107,6 +109,11 @@ public class AuthBeanConfig {
     @Bean
     LogoutUseCase logoutUseCase(TokenProviderPort tokenProvider, RefreshTokenRepositoryPort refreshTokenRepository) {
         return new LogoutService(tokenProvider, refreshTokenRepository);
+    }
+
+    @Bean
+    BuscarPerfilUseCase buscarPerfilUseCase(UsuarioRepositoryPort usuarioRepository) {
+        return new BuscarPerfilService(usuarioRepository);
     }
 
     static SecretKey criarChave(String secretBase64) {

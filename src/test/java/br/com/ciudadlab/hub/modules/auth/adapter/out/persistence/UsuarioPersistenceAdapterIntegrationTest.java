@@ -12,6 +12,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -43,6 +44,15 @@ class UsuarioPersistenceAdapterIntegrationTest {
         assertThat(encontrado.get().getEmail().valor()).isEqualTo("eduardo@email.com");
         assertThat(encontrado.get().getSenhaHash()).isEqualTo("hash");
         assertThat(encontrado.get().getCriadoEm()).isEqualTo(AGORA);
+    }
+
+    @Test
+    void deveBuscarPorId() {
+        Usuario usuario = adapter.salvar(Usuario.novo("Eduardo", new Email("eduardo@email.com"), "hash", AGORA));
+        repository.flush();
+
+        assertThat(adapter.buscarPorId(usuario.getId())).isPresent();
+        assertThat(adapter.buscarPorId(UUID.randomUUID())).isEmpty();
     }
 
     @Test
