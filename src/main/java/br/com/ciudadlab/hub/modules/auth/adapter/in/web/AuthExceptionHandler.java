@@ -4,6 +4,7 @@ import br.com.ciudadlab.hub.modules.auth.application.exception.CredenciaisInvali
 import br.com.ciudadlab.hub.modules.auth.application.exception.EmailJaCadastradoException;
 import br.com.ciudadlab.hub.modules.auth.application.exception.RefreshTokenInvalidoException;
 import br.com.ciudadlab.hub.modules.auth.application.exception.RegistroDesabilitadoException;
+import br.com.ciudadlab.hub.modules.auth.application.exception.UsuarioNaoEncontradoException;
 import br.com.ciudadlab.hub.shared.domain.DomainException;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -30,6 +31,11 @@ public class AuthExceptionHandler {
     @ExceptionHandler(RegistroDesabilitadoException.class)
     ResponseEntity<ProblemDetail> tratarRegistroDesabilitado(RegistroDesabilitadoException ex) {
         return resposta(HttpStatus.FORBIDDEN, ex);
+    }
+
+    @ExceptionHandler(UsuarioNaoEncontradoException.class)
+    ResponseEntity<ProblemDetail> tratarUsuarioNaoEncontrado(UsuarioNaoEncontradoException ex) {
+        return resposta(HttpStatus.NOT_FOUND, ex);
     }
 
     private ResponseEntity<ProblemDetail> resposta(HttpStatus status, DomainException ex) {
