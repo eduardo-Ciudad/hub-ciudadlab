@@ -31,7 +31,7 @@ services:
       REGISTRO_HABILITADO: ${REGISTRO_HABILITADO:-false}
       SERVER_FORWARD_HEADERS_STRATEGY: NATIVE
     ports:
-      - "127.0.0.1:8085:8080"
+      - "127.0.0.1:8086:8080"
     mem_limit: 512m
 
 volumes:
